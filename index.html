@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小品每周深烘 - 2026年06月18日</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --pink: #FFB6C1; --pink-light: #FFF0F3; --pink-dark: #E8929E;
+  --bg: #FFF5F6; --card-bg: #FFFFFF; --text: #2D2D2D;
+  --text-secondary: #6B6B6B; --text-muted: #999999; --border: #F0E0E3;
+  --shadow: 0 2px 12px rgba(255, 182, 193, 0.15);
+  --shadow-hover: 0 6px 24px rgba(255, 182, 193, 0.28);
+  --radius: 14px; --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; }
+.hero {
+  background: linear-gradient(135deg, var(--pink) 0%, #FFD0D8 40%, #FFE0E8 70%, #FFF0F3 100%);
+  padding: 40px 20px 36px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+  animation: shimmer 8s ease-in-out infinite;
+}
+@keyframes shimmer { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2%, 1%); } }
+.hero-content { position: relative; z-index: 1; }
+.hero h1 { font-size: 2.2em; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(200,100,120,0.3); letter-spacing: 2px; margin-bottom: 6px; }
+.hero .subtitle { font-size: 0.95em; color: rgba(255,255,255,0.9); font-weight: 500; }
+.hero .date-badge { display: inline-block; margin-top: 10px; background: rgba(255,255,255,0.85); color: var(--pink-dark); padding: 4px 18px; border-radius: 20px; font-size: 0.9em; font-weight: 600; backdrop-filter: blur(4px); }
+.stats-bar { display: flex; justify-content: center; gap: 32px; padding: 18px 20px; background: var(--card-bg); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num { font-size: 1.5em; font-weight: 700; color: var(--pink-dark); }
+.stat-label { font-size: 0.8em; color: var(--text-muted); margin-top: 2px; }
+.tag-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; justify-content: center; background: var(--card-bg); border-bottom: 1px solid var(--border); }
+.tag-filter { padding: 5px 14px; border-radius: 16px; font-size: 0.82em; font-weight: 500; cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); transition: var(--transition); user-select: none; }
+.tag-filter:hover { border-color: var(--pink); color: var(--pink-dark); }
+.tag-filter.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+.tag-filter .count { margin-left: 4px; opacity: 0.7; font-size: 0.85em; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 18px; }
+.card {
+  background: var(--card-bg); border-radius: var(--radius); padding: 22px 24px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); transition: var(--transition);
+  display: flex; flex-direction: column; position: relative;
+}
+.card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--pink); }
+.card.hidden { display: none; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; letter-spacing: 0.3px; }
+.tag-ai       { background: #EDE9FE; color: #7C3AED; }
+.tag-chip     { background: #DBEAFE; color: #2563EB; }
+.tag-auto     { background: #D1FAE5; color: #059669; }
+.tag-energy   { background: #FEF3C7; color: #D97706; }
+.tag-product  { background: #FCE7F3; color: #DB2777; }
+.tag-funding  { background: #E0E7FF; color: #4F46E5; }
+.tag-policy   { background: #FEE2E2; color: #DC2626; }
+.tag-partner  { background: #CCFBF1; color: #0D9488; }
+.tag-robot    { background: #F3E8FF; color: #9333EA; }
+.tag-cloud    { background: #E0F2FE; color: #0284C7; }
+.tag-default  { background: #F5F5F5; color: #737373; }
+.card-title { font-size: 1.08em; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+.card-summary { font-size: 0.92em; color: var(--text-secondary); line-height: 1.7; flex: 1; margin-bottom: 12px; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.8em; color: var(--text-muted); padding-top: 10px; border-top: 1px dashed var(--border); }
+.card-source { display: flex; align-items: center; gap: 6px; }
+.card-source-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--pink-light); display: flex; align-items: center; justify-content: center; font-size: 0.7em; }
+.card-link { color: var(--pink-dark); text-decoration: none; font-weight: 600; font-size: 0.85em; padding: 5px 12px; border-radius: var(--radius-sm); border: 1px solid var(--pink); transition: var(--transition); white-space: nowrap; }
+.card-link:hover { background: var(--pink); color: #fff; }
+.footer { text-align: center; padding: 28px 20px; color: var(--text-muted); font-size: 0.82em; border-top: 1px solid var(--border); margin-top: 10px; }
+.footer .brand { color: var(--pink-dark); font-weight: 600; }
+@media (max-width: 600px) { .hero h1 { font-size: 1.5em; } .card-grid { grid-template-columns: 1fr; } .stats-bar { gap: 16px; } .stat-num { font-size: 1.2em; } }
+.no-result { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <h1>☕ 小品每周深烘</h1>
+    <p class="subtitle">AI 行业 &amp; 重点企业 · 每周资讯精选</p>
+    <span class="date-badge">📅 2026年06月11日 - 2026年06月18日</span>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">35</div><div class="stat-label">精选资讯</div></div>
+  <div class="stat-item"><div class="stat-num">55</div><div class="stat-label">覆盖企业</div></div>
+  <div class="stat-item"><div class="stat-num">22</div><div class="stat-label">资讯来源</div></div>
+</div>
+
+<div class="tag-filter-bar" id="tagFilterBar">
+  <span class="tag-filter active" data-tag="all">全部<span class="count">35</span></span>
+  <span class="tag-filter" data-tag="ai">#大模型<span class="count">18</span></span>
+  <span class="tag-filter" data-tag="chip">#AI芯片<span class="count">9</span></span>
+  <span class="tag-filter" data-tag="product">#产品发布<span class="count">14</span></span>
+  <span class="tag-filter" data-tag="funding">#投融资<span class="count">9</span></span>
+  <span class="tag-filter" data-tag="policy">#政策法规<span class="count">5</span></span>
+  <span class="tag-filter" data-tag="robot">#机器人<span class="count">4</span></span>
+  <span class="tag-filter" data-tag="auto">#自动驾驶<span class="count">5</span></span>
+  <span class="tag-filter" data-tag="energy">#新能源<span class="count">7</span></span>
+  <span class="tag-filter" data-tag="partner">#企业合作<span class="count">8</span></span>
+  <span class="tag-filter" data-tag="cloud">#云计算<span class="count">3</span></span>
+</div>
+
+<main class="container">
+<div class="card-grid" id="cardGrid">
+
+<!-- Card 1 -->
+<div class="card" data-tags="policy,ai,chip,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-policy">#政策法规</span>
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-chip">#AI芯片</span>
+  </div>
+  <div class="card-title">美国对Anthropic实施AI出口管制，全球AI供应链震荡</div>
+  <div class="card-summary">6月12日，美国商务部以国家安全为由，要求Anthropic暂停所有外国用户访问其旗舰Mythos 5和Fable 5模型。Amazon向财政部举报绕过安全机制的方法使事件升级。三星、SK海力士等韩企受直接冲击，欧盟呼吁非歧视对待。此举被视为AI领域迄今最大规模的出口管制，直接引爆国产大模型替代浪潮——智谱GLM-5.2紧急开源，港股盘中涨超40%。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>AFP / IT之家 · 6月12-15日</span></span>
+    <a class="card-link" href="https://www.ithome.com/0/964/203.htm" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 2 -->
+<div class="card" data-tags="ai,product,cloud,chip" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-cloud">#云计算</span>
+  </div>
+  <div class="card-title">微软Build 2026：7款MAI自研模型宣告AI独立，终止OpenAI独家依赖</div>
+  <div class="card-summary">微软Build大会发布MAI系列7款全自研模型，包括首款推理模型MAI-Thinking-1（35B参数、256K上下文，对标Claude Opus 4.6）和代码模型MAI-Code-1-Flash。同步推出AI个人助手Scout、Android Agent设备Project Solara、量子芯片Majorana 2。4月已重谈终止OpenAI独家授权，正式转为全栈AI平台竞争者。CEO纳德拉称这是"从应用到Agent的真正平台转型"。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>The Verge / 36氪 · 6月2日</span></span>
+    <a class="card-link" href="https://on.theverge.com/tech/941668/microsoft-build-may-2026-live-news-updates" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 3 -->
+<div class="card" data-tags="chip,product,ai" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-chip">#AI芯片</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-ai">#大模型</span>
+  </div>
+  <div class="card-title">NVIDIA发布RTX Spark PC芯片与Vera CPU，进军2000亿美元AI CPU市场</div>
+  <div class="card-summary">黄仁勋在Computex 2026发布RTX Spark超级芯片——20核ARM CPU + Blackwell GPU集成SoC，AI算力1 petaflop，128GB统一内存。同时发布专为Agent工作负载打造的数据中心CPU Vera（88核、1.2TB/s带宽），OpenAI、Anthropic、SpaceX为首批客户。收购Kumo AI强化AI预测能力。NVIDIA发债250亿美元用于AI基础设施建设。市值维持5.09万亿美元全球第一。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Yahoo Finance / 凤凰科技 · 6月2-8日</span></span>
+    <a class="card-link" href="https://uk.finance.yahoo.com/video/nvidia-launches-pc-chip-bring-101120621.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 4 -->
+<div class="card" data-tags="funding,auto,partner,ai" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-funding">#投融资</span>
+    <span class="tag tag-partner">#企业合作</span>
+    <span class="tag tag-ai">#大模型</span>
+  </div>
+  <div class="card-title">SpaceX史上最大IPO：募资750亿美元，市值飙至2.89万亿超越亚马逊</div>
+  <div class="card-summary">SpaceX（SPCX）6月12日登陆纳斯达克，IPO价135美元，募资750亿美元刷新全球纪录。一周内股价飙至约220美元，市值达2.89万亿美元超越Amazon（2.67万亿）成全球第五。马斯克成首位万亿富翁。SpaceX宣布收购AI编程公司Anysphere（Cursor），发布首颗AI计算卫星AI1（150kW峰值算力）。Google（月付92亿）和Anthropic（年付1500亿）签署天价算力合同。市场热议特斯拉合并可能（Wedbush预计概率80-90%）。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Yahoo Finance / 东方财富 · 6月12-17日</span></span>
+    <a class="card-link" href="https://ca.finance.yahoo.com/news/spacex-ipo-imminent-nvidia-tesla-141124059.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 5 -->
+<div class="card" data-tags="ai,product,robot" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-robot">#机器人</span>
+  </div>
+  <div class="card-title">中国发布全球首个通用世界基座模型Physis-v0.1，AI开始"懂物理"</div>
+  <div class="card-summary">6月12-13日第八届北京智源大会上，BAAI发布悟界·Physis-v0.1——全球首个通用世界基座模型，实现从"预测下一个词元"到"预测下一个物理状态"的范式跃迁。同步发布类人学习世界模型ORCA、登上Nature正刊的Emu3.5（中国大模型首次）、神经科学AI Brainμ1.0。两位图灵奖得主Diffie和Barto亲临。摩根士丹利预测2035年世界模型产业规模达10万亿美元。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>CGTN / 科技日报 · 6月12-14日</span></span>
+    <a class="card-link" href="https://news.cgtn.com/news/2026-06-14/China-unveils-AI-world-model-that-understands-physical-world-1NYmex0KQlG/p.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 6 -->
+<div class="card" data-tags="ai,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">智谱开源GLM-5.2应对Anthropic断供，科创板IPO辅导验收</div>
+  <div class="card-summary">6月15日智谱紧急发布GLM-5.2旗舰开源模型，MIT协议，支持1M超长上下文，综合编程能力对标Claude Opus 4.6/4.7水平。此举直接应对Anthropic断供后的市场替代需求，港股盘中涨超40%。摩根大通将目标价从950港元上调至1400港元。同期智谱科创板IPO辅导已验收，拟募资150亿元（120亿投向通用基座大模型），与MiniMax共同打造"A+H"双平台。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>中国证券报 / 东方财富 · 6月15-17日</span></span>
+    <a class="card-link" href="https://www.cnstock.com/commonDetail/730663" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 7 -->
+<div class="card" data-tags="ai,product,chip" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-chip">#AI芯片</span>
+  </div>
+  <div class="card-title">Google发布DiffusionGemma：扩散技术颠覆文本生成，推理速度4倍提升</div>
+  <div class="card-summary">6月12日Google发布DiffusionGemma——使用扩散技术替代传统逐词生成，同时生成256个token的完整段落，推理速度达传统模型4倍。26B MoE架构仅激活3.8B参数，18GB VRAM的消费级GPU即可运行。支持双向注意力自校正功能，Apache 2.0全面开源。DeepMind同步宣布1000万美元多智能体安全研究基金，关注AI Agent集体行为的涌现风险。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Computerworld / InfoWorld · 6月12日</span></span>
+    <a class="card-link" href="https://www.infoworld.com/article/4184668/google-unveils-diffusiongemma-an-ai-model-that-breaks-free-of-left-to-right-processing.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 8 -->
+<div class="card" data-tags="ai,product" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+  </div>
+  <div class="card-title">OpenAI推理模型自主解决80年数学难题，ChatGPT转型超级应用</div>
+  <div class="card-summary">OpenAI宣布其通用推理模型自主解决了1946年Erdős提出的"平面单位距离问题"，发现新一族点排列超越80年来最优网格模式，获外部数学家独立验证。同期ChatGPT宣布向"超级应用"转型，整合编码工具和Agent功能；OpenAI投入1.5亿美元与麦肯锡、BCG、贝恩等合作，目标2026年底认证30万名AI顾问。年支出高达340亿美元（研发约190亿），正推进IPO估值望突破万亿美元。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>The Verge / 界面新闻 · 6月14-16日</span></span>
+    <a class="card-link" href="http://www.szdaily.com/content/2026-06/15/content_32089640.htm" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 9 -->
+<div class="card" data-tags="ai,policy,funding,product" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-policy">#政策法规</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">证监会扩大科创板第五套标准至AI大模型，中国AI资本化全面加速</div>
+  <div class="card-summary">6月17日陆家嘴论坛，证监会主席吴清宣布科创板第五套标准扩大至AI大模型领域，上交所同步发布《指引》，为未盈利优质大模型企业开辟A股通道。DeepSeek确认首轮外部融资超500亿元（投后估值近4000亿），腾讯、宁德时代、京东、网易入局；燧原科技、粤芯半导体6月15日IPO上会。全球AI竞赛从技术研发升维至资本层面较量——Anthropic估值9650亿、OpenAI估值望破万亿。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>每日经济新闻 / 证券时报 · 6月17-18日</span></span>
+    <a class="card-link" href="https://www.nbd.com.cn/articles/2026-06-17/4429937.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 10 -->
+<div class="card" data-tags="ai,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">AIEC 2026：中国AI从训练全面迈入推理阶段，Token调用量指数级增长</div>
+  <div class="card-summary">6月16-17日"人工智能+生态大会（AIEC 2026）"在北京举行。核心判断：中国AI已从训练阶段全面迈入推理阶段，日Token消费达百万亿级别。IDC预测2024-2029年中国生成式AI市场复合增长率68%，2029年市场规模近千亿美元。美的部署超1.3万个行业智能体覆盖全链条；浪潮提出Humagent（Human+Agent）组织理念。大模型API成本仅为海外顶级闭源模型的1/5至1/20。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>北京商报 / 新京报 · 6月16-17日</span></span>
+    <a class="card-link" href="https://www.bbtnews.com.cn/2026/0617/596553.shtml" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 11 -->
+<div class="card" data-tags="ai,energy,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-energy">#新能源</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">能源央企AI+行动全面提速：昆仑大模型备案、大瓦特入选国之重器</div>
+  <div class="card-summary">国家发改委等四部门6月初联合印发《关于促进AI与能源双向赋能的行动方案》（9方面29项任务）。中石油昆仑大模型成为国内能源化工首个通过备案的行业大模型（152个场景、日均调用485亿次），长庆油田人工工作量降低67%。南方电网"大瓦特·驭电"全球首款电力智能仿真大模型入选央企"十大国之重器"，输电AI巡视全覆盖效率提升400%。超过20家央企已接入DeepSeek。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>央视网 / 经济参考报 · 6月1-9日</span></span>
+    <a class="card-link" href="https://energy.cctv.com/2026/06/02/ARTIDU1j0vUwHFDVptjKiMaA260602.shtml" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 12 -->
+<div class="card" data-tags="energy,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-energy">#新能源</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">SNEC 2026：储能主题馆首超光伏馆，"已经没有几家纯光伏企业了"</div>
+  <div class="card-summary">6月3-5日SNEC 2026储能主题馆数量（6个）首次反超光伏组件馆（4个），标志行业历史转折。隆基首次以光储一体化展商亮相，发布"全栈隆基"战略（不涉足电芯）；晶科2026储能放量元年，储备订单超20GWh；天合展出907W钙钛矿叠层组件。五大头部企业Q1合计亏损约96亿元，但拐点预期升温——天合率先接近盈利拐点。协鑫CEO直言"已经没有几家纯光伏企业了"。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>东方财富 / 钛媒体 · 6月3-8日</span></span>
+    <a class="card-link" href="https://finance.eastmoney.com/news/1354,202606073762697268.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 13 -->
+<div class="card" data-tags="auto,product,chip" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-auto">#自动驾驶</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-chip">#AI芯片</span>
+  </div>
+  <div class="card-title">比亚迪发布4nm自研智驾芯片"璇玑A3"，储能登顶全球第一</div>
+  <div class="card-summary">比亚迪发布中国首款4nm制程智驾芯片"璇玑A3"，城市领航一年无限兜底。与中国石化共建闪充网络，全国已建超6100座闪充站（年底目标2万座）。2025年全球储能出货量超60GWh登顶全球第一（超越特斯拉46.7GWh）。5月海外销量16万辆同比增80.4%，弗迪电池跻身特斯拉储能二供。但6月8日被美国列入涉军清单，外交部反对美方滥用国家安全概念。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>经济参考报 / 证券时报 · 6月3-18日</span></span>
+    <a class="card-link" href="https://www.jjckb.cn/20260618/8af8133c0c084b809431c1fb1923a0c8/c.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 14 -->
+<div class="card" data-tags="energy,product,auto" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-energy">#新能源</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-auto">#自动驾驶</span>
+  </div>
+  <div class="card-title">宁德时代钠电池量产+换电网络扩张，全球市占率40.1%断层领先</div>
+  <div class="card-summary">宁德时代1-4月全球动力电池装车141.4GWh，市占率40.1%断层第一。多款钠离子电池产品规模量产，签下全球最大单笔钠电订单（3年60GWh）。"巧克力换电"已与11家车企18个品牌合作25款车型，全年计划建成4000座超换一体站。但国内装车份额因车企"去宁德化"趋势从45.08%降至43.42%。投资DeepSeek 50亿元，跨界布局AI算力生态。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>CNMO / 电池百人会 · 6月</span></span>
+    <a class="card-link" href="https://smartcar.cnmo.com/news/810486.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 15 -->
+<div class="card" data-tags="auto,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-auto">#自动驾驶</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">特斯拉FSD正式获批入华，无监督Robotaxi已在达拉斯/休斯顿运营</div>
+  <div class="card-summary">特斯拉全自动驾驶FSD正式获批进入中国市场，完成全球首次横穿加拿大6051公里零接管自动驾驶纪录。无监督Robotaxi服务已在达拉斯和休斯顿开启商业运营，Cybercab即将推广。Q1营收223.87亿美元同比+15.78%，FSD付费订阅达128万同比+51%。Megapack 3发布（单台约5MWh），休斯顿超级工厂规划年产能50GWh。SpaceX上市后市值被其超越，合并预期升温。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Yahoo Finance · 6月</span></span>
+    <a class="card-link" href="https://ca.finance.yahoo.com/news/spacex-ipo-imminent-nvidia-tesla-141124059.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 16 -->
+<div class="card" data-tags="robot,ai,partner,chip" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-robot">#机器人</span>
+    <span class="tag tag-partner">#企业合作</span>
+    <span class="tag tag-ai">#大模型</span>
+  </div>
+  <div class="card-title">NVIDIA携手宇树科技发布Isaac GR00T人形机器人，宇树获批科创板IPO</div>
+  <div class="card-summary">NVIDIA与宇树科技在Computex联合发布Isaac GR00T参考人形机器人系统——6英尺身高，每只手25个自由度，搭载Cosmos 3机器人平台，已向斯坦福等研究机构供货。黄仁勋称"AI的下一个边疆是物理世界"，预估物理AI市场40万亿美元。宇树科技同期获批科创板上市，成为具身智能赛道最受关注的资本市场标的。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>China Daily / 上海证券交易所 · 6月2日</span></span>
+    <a class="card-link" href="https://english.sse.com.cn/news/newsrelease/voice/c/c_20260602_10820538.shtml" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 17 -->
+<div class="card" data-tags="robot,auto,partner,chip,ai" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-robot">#机器人</span>
+    <span class="tag tag-auto">#自动驾驶</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">现代汽车×NVIDIA深度绑定：10万亿韩元打造AI工厂+波士顿动力Atlas</div>
+  <div class="card-summary">现代汽车集团宣布5年投资10万亿韩元（约59亿美元）在新万金建设AI数据中心、机器人工厂和氢能设施。黄仁勋6月亲赴首尔与郑义宣会晤，现代将部署5万块NVIDIA Blackwell GPU。CES 2026展示的Atlas人形机器人（波士顿动力）和MobED自主移动平台2026年上半年开售。市值2026年以来涨30%增240亿美元，市场重估其为"AI工厂+自动驾驶+人形机器人"三重主题公司。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Korea Herald / Yonhap · 6月8日</span></span>
+    <a class="card-link" href="https://www.koreaherald.com/article/10766167" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 18 -->
+<div class="card" data-tags="ai,product,partner,cloud" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">阿里巴巴千问全面Agent化：Qwen3.7-Plus发布，AI版支付宝"阿宝"亮相</div>
+  <div class="card-summary">阿里6月2日发布Qwen3.7-Plus多模态智能体模型，演示11小时自主开发一款英语学习App。6月16日发布Qwen-Robot具身智能大模型系列（VLA操作/移动/世界三大模型）。千问向所有企业开放第三方Agent接入，瑞幸、肯德基、东航等首批入驻。AI版支付宝"阿宝"正式开启邀请测试。阿里云AI产品收入连续11季度三位数增长，百炼MaaS平台ARR即将突破100亿元。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>界面新闻 · 6月2-16日</span></span>
+    <a class="card-link" href="https://www.jiemian.com/article/14519970.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 19 -->
+<div class="card" data-tags="ai,chip,funding,product" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-chip">#AI芯片</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">百度AI收入首超核心业务一半，昆仑芯启动独立上市</div>
+  <div class="card-summary">百度AI收入136亿元占核心业务52%首次过半，"换芯模式"战略见效——自研昆仑芯3代逐步替代对外部GPU依赖。昆仑芯已启动科创板独立上市。百度加入华为云"百模千态"生态合作计划（20余家模型厂商参与），文心大模型5.0走闭源合规路线，中文理解能力保持领先。百度AI通过"闭源+合规"差异化定位在价格战中守住利润率。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>界面新闻 / 证券时报 · 6月5日</span></span>
+    <a class="card-link" href="https://www.jiemian.com/article/14519970.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 20 -->
+<div class="card" data-tags="ai,product,chip,cloud" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-chip">#AI芯片</span>
+  </div>
+  <div class="card-title">中兴通讯转型AI基础设施商：算力收入增长150%，豆包AI手机售罄</div>
+  <div class="card-summary">中兴通讯战略从"全连接"升级为"连接+算力"双轮驱动。2025年营收1339亿元，算力收入同比增长150%跃升第二大业务（占比27%）。与字节跳动合作的豆包AI手机首批已售罄；自研Co-Claw智能体平台使用者超3.5万人，Co-Sight超级智能体第三次登顶HuggingFace GAIA全球榜首。大摩上调评级。发布轨交、电力等领域AI落地成果，工程质量审核从3天→15分钟。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>东方财富 / C114 · 6月2-8日</span></span>
+    <a class="card-link" href="https://www.zte.com.cn/china/about/news/20260604C1.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 21 -->
+<div class="card" data-tags="ai,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">百胜中国冲刺2万家门店：AI全链路渗透，Q睿智能体覆盖20+营运场景</div>
+  <div class="card-summary">百胜中国2026年剑指2万家门店（2030年目标3万家）。"Q睿"智能体覆盖排班、盘点、订补货等20余个营运场景；"小K"AI点餐助手已被200万会员使用；AI供应链网络规划提供超300万种运输路线选择；西安物流中心自动化拣选效率提升70%。2025年经营利润13亿美元同比增11%，连续三年同店销售增长，连续六年入选道琼斯领先全球指数。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>世界经济互联网大会 · 5-6月</span></span>
+    <a class="card-link" href="https://cn.wicinternet.org/2026-05/07/content_38751849.htm" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 22 -->
+<div class="card" data-tags="ai,product,cloud,energy" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-cloud">#云计算</span>
+  </div>
+  <div class="card-title">南方航空"擎峰AI+"专项行动：158项维修场景，天瞳系统预警率>90%</div>
+  <div class="card-summary">南航全面推进数智化转型。智慧出行管家实现"一句话值机选座改签"；"天瞳"飞机远程健康诊断系统覆盖700+架飞机（每天约4000次起落），故障预警准确率>90%、定位时间缩短>80%；"擎峰AI+"累计申报158项AI维修场景（确定20项揭榜挂帅项目）；联合同程推出AI办公助手"龙虾"落地深圳机场。2026年制定数字化"十五五"规划，聚焦预测性维修和智慧维修。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>国资委 / 东方财富 · 5-6月</span></span>
+    <a class="card-link" href="http://www.sasac.gov.cn/n4470048/n32559362/n35167919/n35167924/n35167969/c35260020/content.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 23 -->
+<div class="card" data-tags="ai,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">四大行金融科技投入均破250亿，大模型+AI全链条渗透银行核心业务</div>
+  <div class="card-summary">工商银行（285.88亿）、建设银行（267.22亿）、农业银行（256.47亿）、中国银行（250.01亿）金融科技投入均超250亿。工行"工银智涌"千亿大模型覆盖30+领域500+场景；农行"ABC-Claw"AI助手减少现场调查22.5万人次；中行BOCAI平台部署10+主流大模型；建行"帮得"系统引入DeepSeek/千问/智谱。央行组织四大行协同攻关发布银行业首个"数据分类分级"大模型。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>金融时报 / 证券时报 · 4-6月</span></span>
+    <a class="card-link" href="https://finance.eastmoney.com/a/202602013637909095.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 24 -->
+<div class="card" data-tags="ai,product,chip" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-chip">#AI芯片</span>
+  </div>
+  <div class="card-title">三星SK海力士Computex对决：HBM5首秀 vs 晶圆产能翻倍，NVIDIA认证三巨头</div>
+  <div class="card-summary">三星在Computex首次公开HBM5（第八代HBM）样机，采用自研2nm工艺和新型散热技术HPB；SK海力士宣布5年内晶圆产能翻倍，称存储短缺持续至2030年。NVIDIA黄仁勋确认三家均通过Vera Rubin HBM4认证（SK海力士占60-70%、三星25-30%）。黄仁勋6月初访韩与三星、SK、LG、现代、Naver等会晤，扩大韩国AI研发布局。Cathie Wood称韩半导体为"AI革命的心脏与灵魂"。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>ChosunBiz / Korea Times · 6月2-8日</span></span>
+    <a class="card-link" href="https://www.koreatimes.co.kr/business/tech-science/20260608/nvidia-broadens-ties-with-korean-firms-during-ceos-seoul-swing" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 25 -->
+<div class="card" data-tags="auto,ai,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-auto">#自动驾驶</span>
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+  </div>
+  <div class="card-title">长安天枢大模型通过国家AI备案，车载AI从实验室迈入商用时代</div>
+  <div class="card-summary">长安汽车全栈自研的天枢大模型通过国家网信办生成式AI服务备案，成为重庆首家获得该资质的车企。标志着国产车企车载AI正式从研发迈入规模化商用。国内主流车企已完成大模型上车布局，"大模型上车"进入合规商用深水区。丰田固态电池路试曝光——能量密度突破500Wh/kg、续航1200km，但大规模量产仍面临成本与工艺挑战。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>人民网重庆 · 6月6日</span></span>
+    <a class="card-link" href="http://cq.people.com.cn/n2/2026/0606/c365402-41603081.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 26 -->
+<div class="card" data-tags="ai,product,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">科大讯飞发布星火医疗大模型V3.5+词元星火子公司，布局Token经济</div>
+  <div class="card-summary">科大讯飞发布星火医疗大模型V3.5，基于全国产算力训练，聚焦临床诊疗和健康管理。成立"词元星火"子公司战略布局Token经济。标志着AI在医疗垂直领域的深层渗透——从通用大模型到专业领域模型的"最后一公里"正被打通。太初元碁联合上海交大推进AGI研发。长安天枢大模型通过备案后，车载AI进入合规深水区。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>i黑马 · 6月</span></span>
+  </div>
+</div>
+
+<!-- Card 27 -->
+<div class="card" data-tags="energy,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-energy">#新能源</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">隆基Q1亏损19.2亿连续10季亏损，天合最接近盈利拐点，光伏周期还需12-18月</div>
+  <div class="card-summary">五大光伏头部企业Q1合计亏损约96亿元。隆基亏损19.2亿（唯一毛利率为负的企业），副总裁佘海峰判断"本轮光伏周期还将持续12-18个月"；晶科亏损13.5亿但储能放量元年开启；天合亏损仅2.83亿（减亏幅度最大-78.55%），经营性现金流40.92亿元为五家龙头中唯一大幅正流入，中金评价"经营质量修复领先于盈利修复"。1-4月全国光伏新增装机同比下滑51.48%。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>东方财富 / 中新经纬 · 6月5-11日</span></span>
+    <a class="card-link" href="https://www.jwview.com/jingwei/html/06-08/673936.shtml" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 28 -->
+<div class="card" data-tags="funding,ai" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-funding">#投融资</span>
+    <span class="tag tag-ai">#大模型</span>
+  </div>
+  <div class="card-title">AI基础设施军备竞赛：Alphabet发债847.5亿、Meta考虑巨额股权融资</div>
+  <div class="card-summary">本周AI基础设施融资规模惊人：Alphabet完成847.5亿美元股权融资（史上最大）用于AI数据中心，巴菲特Berkshire Hathaway参与100亿私募；Meta考虑"数百亿美元"股票发行，2026年资本支出最高达1450亿；Super Micro Computer发债70亿美元满足约390亿AI服务器订单。Jeff Bezos的工业AI公司Prometheus融资120亿美元（B轮估值410亿），专注制造业AI工程师。全球AI总投资进入史诗级规模。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Yahoo Finance / WSJ · 6月</span></span>
+    <a class="card-link" href="https://au.finance.yahoo.com/news/meta-weighs-big-equity-raising-182445811.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 29 -->
+<div class="card" data-tags="ai,product,cloud,partner" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-partner">#企业合作</span>
+  </div>
+  <div class="card-title">NBC环球推出Agentic AI广告系统，Peacock发布AI数字人Andy Cohen</div>
+  <div class="card-summary">NBC环球与FreeWheel联合推出行业首个Agentic AI广告购买系统——AI代理通过MCP协议自动跨线性电视和流媒体投放广告，首次覆盖NFL季后赛直播库存。Peacock发布AI数字人Andy Cohen（Synthesia技术），挖掘5000+小时Bravo内容库生成6000亿种个性化推荐。AI实时裁剪NBA直播为9:16竖屏格式行业首创。米兰冬奥会广告库存提前一月售罄。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>Variety / eMarketer · 6月</span></span>
+    <a class="card-link" href="https://variety.com/2026/tv/news/peacock-ai-andy-cohen-bravo-vertical-video-clips-1236686143/" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 30 -->
+<div class="card" data-tags="product,chip,ai" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-chip">#AI芯片</span>
+    <span class="tag tag-ai">#大模型</span>
+  </div>
+  <div class="card-title">vivo X Fold6发布定制天玑9500超能版AI折叠旗舰，NPU算力翻倍</div>
+  <div class="card-summary">vivo发布X Fold6折叠屏旗舰，首发与联发科联合研发的蓝晶×天玑9500超能版芯片——专为大屏折叠和AI而生，NPU性能翻倍、功耗降低56%。搭载AI文件管家（多文件问答、智能命名推荐）、离线AI会议助手（速度提升7倍），定位"AI轻办公神器"。跨设备协同打通手机端AI与PC端小V Claw，兼容Windows/Mac，内置30个开源Skills。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>IT之家 / CNMO · 6月12日</span></span>
+    <a class="card-link" href="https://m.ithome.com/html/963301.htm" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 31 -->
+<div class="card" data-tags="ai,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">DeepSeek首轮融资超500亿估值近4000亿：全栈昇腾训练成为里程碑</div>
+  <div class="card-summary">DeepSeek首次向外部资本开放，完成超500亿元融资（腾讯100亿、宁德时代50亿、京东、网易等参投），投后估值接近4000亿元。创始人梁文锋承诺投入200亿元自有资金。V4模型（1.6T MoE）实现全栈昇腾910C国产芯片训练、完全不依赖英伟达，自研FlashMLA推理引擎速度提升35倍。这是中国AI大模型迄今最大规模融资，标志着国模+国芯路线的全面突围。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>i黑马 / NAI500 · 6月</span></span>
+    <a class="card-link" href="https://nai500.com/zh-hans/blog/2026/06/deepseek-70-10-ai/" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 32 -->
+<div class="card" data-tags="cloud,ai,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-cloud">#云计算</span>
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">联想AI收入同比增长105%，"卖铲模式"差异化突围</div>
+  <div class="card-summary">联想集团全年AI相关收入同比增长105%，占整体收入38%。通过提供AI服务器、AI PC、智算中心等基础设施的"卖铲模式"，走出与阿里"收租"和百度"换芯"不同的AI商业化路径。PC+服务器+智算中心全栈布局使其成为2026年中国AI商业兑现季的三大代表企业之一。中国AI产业日均Token调用量超140万亿，两年增长超千倍。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>界面新闻 · 6月</span></span>
+    <a class="card-link" href="https://www.jiemian.com/article/14519970.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 33 -->
+<div class="card" data-tags="partner,ai,energy" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-partner">#企业合作</span>
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-energy">#新能源</span>
+  </div>
+  <div class="card-title">阿斯利康收购Modella AI+扩大Owkin合作，AI制药全价值链加速</div>
+  <div class="card-summary">阿斯利康收购Modella AI将多模态基础模型嵌入肿瘤学研发（病理+分子+临床）。扩大与Owkin合作开发K Pro AI科学家平台（竞争情报、靶点优选、临床试验分析），与Immunai免疫图谱合作金额达3750万美元，与Roche合作AI数字病理覆盖9个亚洲市场。CEO宣布扩大在华AI和机器人布局，从制药延伸至健康科技。Fortescue赢得阿曼绿氢项目但正为6600万澳元拨款与昆士兰政府打官司。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>MobiHealthNews / Pharmaphorum · 5-6月</span></span>
+    <a class="card-link" href="https://www.mobihealthnews.com/news/owkin-astrazeneca-expand-collaboration-ai-driven-drug-research-tools" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 34 -->
+<div class="card" data-tags="ai,product,energy" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-product">#产品发布</span>
+    <span class="tag tag-energy">#新能源</span>
+  </div>
+  <div class="card-title">AI加速分子模拟10000倍+TITO模型，新材料与制药研发变革</div>
+  <div class="card-summary">查尔姆斯理工大学发布TITO模型，预测分子运动速度超传统模拟10000倍以上且保持物理一致性，覆盖12500+有机分子和1000+肽段。中国DPA4大原子模型登顶Matbench Discovery全球第一（10倍训练效率提升），覆盖催化剂、电池、半导体、药物分子。KAIST在CVPR 2026展示人形机器人视觉"Upsample Anything"技术，GPU内存效率提升16倍。AI正加速新材料和药物研发从"试错"到"按需设计"。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>EurekAlert / 新华社 · 6月</span></span>
+    <a class="card-link" href="https://www.eurekalert.org/news-releases/1131574" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+<!-- Card 35 -->
+<div class="card" data-tags="policy,ai,product,funding" tabindex="0">
+  <div class="card-tags">
+    <span class="tag tag-policy">#政策法规</span>
+    <span class="tag tag-ai">#大模型</span>
+    <span class="tag tag-funding">#投融资</span>
+  </div>
+  <div class="card-title">本周宏观：美国AI出口管制升级+中国科创板扩容，全球AI供应链分化加速</div>
+  <div class="card-summary">本周核心主题是AI供应链的"大分裂"：美国以国家安全为由对Anthropic实施AI出口管制，中国则以科创板第五套标准扩大至大模型企业（4日后发布指引）回应。日本央行加息至31年新高；美伊停火协议致油价跌5%。《美国伟大AI法案》269页草案出台（众议院Obernolte/Trahan），拟预判州级AI法律3年。中国央行、科技部公布首批3200亿元科技金融专项再贷款。全球正从AI技术竞赛进入制度竞赛。</div>
+  <div class="card-meta">
+    <span class="card-source"><span class="card-source-icon">📰</span><span>The Verge / 证券时报 · 6月17-18日</span></span>
+    <a class="card-link" href="https://www.nbd.com.cn/articles/2026-06-17/4429937.html" target="_blank" rel="noopener">查看原文 →</a>
+  </div>
+</div>
+
+</div>
+</main>
+
+<footer class="footer">
+  <p>由 <span class="brand">☕ 小品每周深烘</span> 自动生成 · 资讯来源网络 · 仅供信息参考</p>
+  <p style="margin-top:4px;">Generated 2026年06月11日 - 2026年06月18日</p>
+</footer>
+
+<script>
+(function() {
+  const filterBar = document.getElementById('tagFilterBar');
+  const cards = document.querySelectorAll('.card');
+  filterBar.addEventListener('click', function(e) {
+    const tagEl = e.target.closest('.tag-filter');
+    if (!tagEl) return;
+    filterBar.querySelectorAll('.tag-filter').forEach(t => t.classList.remove('active'));
+    tagEl.classList.add('active');
+    const selectedTag = tagEl.dataset.tag;
+    cards.forEach(card => {
+      if (selectedTag === 'all') { card.classList.remove('hidden'); }
+      else {
+        const cardTags = (card.dataset.tags || '').split(',');
+        card.classList.toggle('hidden', !cardTags.includes(selectedTag));
+      }
+    });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const visibleCards = Array.from(cards).filter(c => !c.classList.contains('hidden'));
+      if (!visibleCards.length) return;
+      const current = document.activeElement;
+      const idx = visibleCards.indexOf(current);
+      if (e.key === 'ArrowRight' && idx < visibleCards.length - 1) { visibleCards[idx + 1].focus(); }
+      else if (e.key === 'ArrowLeft' && idx > 0) { visibleCards[idx - 1].focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
